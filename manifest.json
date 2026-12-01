@@ -1,0 +1,25 @@
+{
+  "name": "DayFlow — رتّب حياتك",
+  "short_name": "DayFlow",
+  "description": "منظّم يومك وفلوسك ودراستك وتمارينك في مكان واحد",
+  "id": "./",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0B1015",
+  "theme_color": "#0B1015",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "النهارده", "url": "./#/home" },
+    { "name": "الفلوس", "url": "./#/money" },
+    { "name": "الدراسة", "url": "./#/study" }
+  ]
+}
