@@ -22,7 +22,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = db.settings.accent;
   const meta = $('meta[name=theme-color]');
-  if (meta) meta.content = dark ? '#0B1015' : '#E9ECF1';
+  if (meta) meta.content = dark ? '#0B0714' : '#F4F1FB';
 }
 
 /* ---------- الرسم ---------- */
@@ -249,8 +249,8 @@ function moreSheet() {
 function welcomeSheet() {
   db.settings.onboarded = true; save();
   openSheet({
-    title: 'أهلًا في DayFlow', sub: 'رتّب يومك وفلوسك ودراستك في مكان واحد. ابدأ بتخصيص بسيط.',
-    body: grid(
+    title: 'أهلًا بيك', sub: 'رتّب يومك وفلوسك ودراستك في مكان واحد. ابدأ بتخصيص بسيط.',
+    body: '<img class="welcome-logo" src="assets/logo.png" alt="DayFlow">' + grid(
       fld('اسمك', 'name', { full: true, ph: 'بيظهر في التحية' }) +
       `<div class="fld full"><span>لون التطبيق</span><div class="swatches">${ACCENTS.map(a => `<label class="sw" style="--sw:${a.c}"><input type="radio" name="accent" value="${a.v}" ${a.v === db.settings.accent ? 'checked' : ''}><i></i><small>${a.l}</small></label>`).join('')}</div></div>` +
       chips('الوضع', 'mode', [{ v: 'dark', l: 'داكن', ic: 'moon' }, { v: 'light', l: 'فاتح', ic: 'sun' }, { v: 'auto', l: 'تلقائي' }], db.settings.mode)
@@ -258,7 +258,7 @@ function welcomeSheet() {
     submit: 'ابدأ بأمثلة جاهزة',
     extra: '<button class="btn soft grow" type="submit" value="empty">ابدأ فاضي</button>',
     onSubmit: (fd, which) => {
-      db.settings.name = fd.get('name').trim(); db.settings.accent = fd.get('accent') || 'brass'; db.settings.mode = fd.get('mode') || 'dark';
+      db.settings.name = fd.get('name').trim(); db.settings.accent = fd.get('accent') || 'violet'; db.settings.mode = fd.get('mode') || 'dark';
       if (which === 'main') seedDemo();
       applyTheme(); commit();
     }
@@ -385,13 +385,13 @@ function buildShell() {
   $('#app').innerHTML = `
   <div class="shell">
     <aside class="side">
-      <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 33a15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="18" cy="21" r="4.2" fill="currentColor"/><path d="M8 40h32" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg></span><div><b>DayFlow</b><small>رتّب حياتك</small></div></div>
+      <div class="brand"><img class="mark" src="icons/icon-192.png" alt="" width="42" height="42"><div><b>DayFlow</b><small>رتّب حياتك</small></div></div>
       <button class="btn primary new" data-act="addTask" data-date="${dk()}">${icon('plus', 18)}موعد جديد</button>
       <nav class="nav" aria-label="التنقل">${NAV_MAIN.map(p => link(p)).join('')}<i class="nav-sep"></i>${NAV_ACT.map(p => link(p)).join('')}<i class="nav-sep"></i>${NAV_LIFE.map(p => link(p)).join('')}</nav>
       <div class="side-foot">${link('settings')}<button class="nav-btn" data-act="quickTheme" aria-label="تبديل الوضع">${icon('sun', 20)}<span>تبديل الوضع</span></button></div>
     </aside>
     <div class="content">
-      <header class="topbar"><div class="brand sm"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 33a15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="18" cy="21" r="4.2" fill="currentColor"/></svg></span><b>DayFlow</b></div><button class="icon-btn" data-act="quickTheme" aria-label="تبديل الوضع">${icon('sun', 20)}</button></header>
+      <header class="topbar"><div class="brand sm"><img class="mark" src="icons/icon-192.png" alt="" width="42" height="42"><b>DayFlow</b></div><button class="icon-btn" data-act="quickTheme" aria-label="تبديل الوضع">${icon('sun', 20)}</button></header>
       <main id="main" class="main" tabindex="-1"></main>
     </div>
   </div>

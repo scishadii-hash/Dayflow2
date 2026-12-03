@@ -97,7 +97,7 @@ function pageStudy() {
 }
 
 /* ============================ الإعدادات ============================ */
-const ACCENTS = [{ v: 'brass', l: 'ذهبي', c: '#D8A94E' }, { v: 'emerald', l: 'زمردي', c: '#47C795' }, { v: 'violet', l: 'بنفسجي', c: '#A48BFA' }, { v: 'sky', l: 'سماوي', c: '#55AEFF' }, { v: 'rose', l: 'وردي', c: '#F06C97' }];
+const ACCENTS = [{ v: 'violet', l: 'موف', c: '#8B5CF6' }, { v: 'brass', l: 'ذهبي', c: '#D8A94E' }, { v: 'emerald', l: 'زمردي', c: '#47C795' }, { v: 'sky', l: 'سماوي', c: '#55AEFF' }, { v: 'rose', l: 'وردي', c: '#F06C97' }];
 let deferredInstall = null;
 function pageSettings() {
   const s = db.settings, perm = 'Notification' in window ? Notification.permission : 'unsupported';

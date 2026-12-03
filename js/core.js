@@ -81,7 +81,7 @@ const REPEATS = [{ v: 'once', l: 'مرة واحدة' }, { v: 'daily', l: 'يوم
 const STORE = 'dayflow';
 const DEFAULTS = () => ({
   tasks: [], income: [], debts: [], bills: [], courses: [], subjects: [], assess: [], expenses: [],
-  settings: { mode: 'dark', accent: 'brass', name: '', cash: 0, lead: 30, sound: true, gymGoal: 4, college: '', year: '', onboarded: false }
+  settings: { mode: 'dark', accent: 'violet', paletteV: 2, name: '', cash: 0, lead: 30, sound: true, gymGoal: 4, college: '', year: '', onboarded: false }
 });
 
 function normalize(raw) {
@@ -91,6 +91,7 @@ function normalize(raw) {
   Object.assign(d.settings, rs);
   if (rs.mode === undefined && rs.theme) d.settings.mode = rs.theme === 'light' ? 'light' : 'dark';
   delete d.settings.theme; delete d.settings.lang;
+  if (!rs.paletteV) { d.settings.accent = 'violet'; d.settings.paletteV = 2; } /* رجوع للموف كلون أساسي */
   const hasData = d.tasks.length || d.income.length || d.bills.length || d.subjects.length;
   if (rs.onboarded === undefined && hasData) d.settings.onboarded = true;
   d.settings.cash = +d.settings.cash || 0;
